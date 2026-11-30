@@ -1,12 +1,7 @@
 # November 25, 2026 — Data warehousing
 
-### Recap and missing practice files
 
-revisits the preceding classes and normalization. Around 04:30–06:05, the trainer confirms uploading the Titanic and diabetes CSVs, and says the larger Zomato file is not getting uploaded/found. This explains why some supplied notebooks cannot run unchanged.
 
-### Operational stores, marts and refreshes
-
-Approximately 15:30–40:45:
 
 - OLTP versus OLAP is revisited using operational transaction and analytical-reporting examples.
 - An **ODS (Operational Data Store)** is introduced as a central place to integrate current operational data before downstream use.
@@ -65,6 +60,6 @@ The classroom contrast emphasizes time to value, budget, integration and reporti
 
 ### Topics announced but not fully taught here
 
-Around 81:15–83:00, the trainer previews fact-table types, dimension types, Slowly Changing Dimensions and late-arriving data. He illustrates a fact arriving before the corresponding customer dimension record.
+the trainer previews fact-table types, dimension types, Slowly Changing Dimensions and late-arriving data. He illustrates a fact arriving before the corresponding customer dimension record.
 
 **SCD Types 1, 2 and 3 are history-management strategies, not names for three kinds of error.** A late-arriving dimension is a related loading/design issue. This recording introduces that issue and announces fuller treatment next; these notes do not claim the promised next lessons have already been reviewed.
