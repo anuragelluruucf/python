@@ -12,7 +12,6 @@
 
 Strings, lists and tuples are sequences. Dictionaries preserve insertion order in modern Python but remain key-based mappings. Sets provide no positional-order guarantee.
 
-
 ## Indexing and slicing
 
 ```python
@@ -38,7 +37,6 @@ text[-1:-4:-1]  # 'noh'
 
 Stop is excluded. Step controls direction as well as spacing. `text[-1:-4]` is empty because the default positive step moves the wrong way. Slices tolerate out-of-range boundaries; single indexing does not.
 
-
 ## Strings: operations and methods
 
 Strings are immutable: you cannot replace an individual character in the existing string.
@@ -56,7 +54,7 @@ Concatenation uses `+`; repetition uses `*`:
 "ha" * 3       # 'hahaha'
 ```
 
-### Methods discussed
+### String methods
 
 ```python
 text = "Hello World"
@@ -92,7 +90,6 @@ Split removes the separator from its pieces. Partition splits at the first match
 ```
 
 These return Booleans; they do not convert text. `isalnum` does not require both letters and digits: all letters or all digits also qualifies. These character tests are not complete password-validation rules.
-
 
 ## Lists
 
@@ -141,7 +138,6 @@ print(numbers)  # [20, 30]
 
 Clarifications: pop's result needs saving only if you want to use the removed value. Methods such as append, extend, sort and reverse modify in place and return None: do not write `numbers = numbers.sort()`. Arbitrary mixed strings and integers cannot normally be sorted together in Python 3.
 
-
 ## Nested lists
 
 ```python
@@ -163,7 +159,6 @@ for row in matrix:
 ```
 
 For deeper nesting, each additional bracket selects another level.
-
 
 ## List comprehensions
 

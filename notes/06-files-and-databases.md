@@ -1,10 +1,8 @@
 # November 16, 2026 — Files, databases and modules
 
-Exception handling is included from the supplied lesson notebook and the November 17 recap; the detailed explanation is missing from the available November 16 audio.
-
 ## File handling
 
-Monday connects Python to the project's ingestion stage: read source files and write their contents into tables.
+Data ingestion uses Python to read source files and write their contents into tables.
 
 ### Paths and the working directory
 
@@ -64,7 +62,7 @@ with open("practice.txt", encoding="utf-8") as file:
         print(line.rstrip("\n"))
 ```
 
-The class uses strip to remove whitespace. Remember that strip removes leading and trailing whitespace generally, not just a newline. Use rstrip("\n") when indentation or other spaces must remain.
+`strip()` removes whitespace. Remember that strip removes leading and trailing whitespace generally, not just a newline. Use rstrip("\n") when indentation or other spaces must remain.
 
 ### Append copy and seek
 
@@ -79,7 +77,6 @@ with open("practice.txt", encoding="utf-8") as source:
 ```
 
 `seek(0)` returns to the beginning. With r+, reading to the end and then writing appends at the current end position unless you reposition first. Writing in the middle replaces content rather than shifting everything to insert new characters. Text-file positions involve encoding; do not assume every arbitrary numeric offset is safe for all Unicode text.
-
 
 ## Dataframes and file formats
 
@@ -106,8 +103,7 @@ A DataFrame is a table-like structure with rows and columns. `pd` is an alias fo
 
 Excel and Parquet operations may need optional engine packages. JSON interpretation depends on its structure; a JSON document is not always a dictionary, and not every JSON shape is already a rectangular table.
 
-The PDF discussion distinguished text-based PDFs from scanned images. Extracting image text needs OCR. PyMuPDF and pdfplumber were mentioned; scan extraction and document AI were discussed conceptually. A PowerPoint file is not inherently just an image: it may contain editable text, shapes, images and other objects.
-
+PDFs may contain selectable text or scanned images. Extracting image text needs OCR. PyMuPDF and pdfplumber can extract text from text-based PDFs. A PowerPoint file is not inherently just an image: it may contain editable text, shapes, images and other objects.
 
 ## Python and databases
 
@@ -145,12 +141,11 @@ A connection does not mean Python reads every table into memory. Query execution
 
 ### Project connection
 
-The practical pipeline discussed Monday is source file → Python reads/cleans it → connection to your chosen database → table inserts → commit → later analytics. Separate data extraction, transformation and loading logic so it is understandable and reusable.
+A practical pipeline is source file → Python reads/cleans it → connection to your chosen database → table inserts → commit → later analytics. Separate data extraction, transformation and loading logic so it is understandable and reusable.
 
 ### Database discussion clarifications
 
-There is no universal 100 GB maximum for relational databases, and PostgreSQL is not universally faster than MySQL or SQL Server merely because of parallel processing. Performance depends on workload, indexes, query plans, resources and configuration. PostgreSQL also uses LIMIT; TOP is associated with SQL Server syntax. Do not repeat those broad classroom comparisons as technical rules.
-
+There is no universal 100 GB maximum for relational databases, and PostgreSQL is not universally faster than MySQL or SQL Server merely because of parallel processing. Performance depends on workload, indexes, query plans, resources and configuration. PostgreSQL also uses LIMIT; TOP is associated with SQL Server syntax.
 
 ## Modules packages and libraries
 
@@ -183,7 +178,6 @@ print(math.factorial(5)) # 120
 ```
 
 Other examples use random, datetime, os, sys and statistics. `dir(module)` lists available names; `help(module.function)` displays documentation. Installing a third-party package makes it available in an environment; importing it makes its names available to running code. Those are different actions.
-
 
 ## Exceptions and handling failures
 

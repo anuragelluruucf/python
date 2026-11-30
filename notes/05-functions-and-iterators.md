@@ -48,7 +48,6 @@ print(is_prime(9))  # False
 
 `%` finds the remainder; `== 0` checks whether it is zero. Finding a divisor other than 1 and the number itself proves the number is not prime. The final return must sit outside the loop: return True only after all candidate divisors have been checked. This deliberately uses the straightforward beginner approach.
 
-
 ## Iterables iterators and generators
 
 An iterable can supply values one at a time. Lists and strings are examples. An iterator tracks progress through those values.
@@ -76,7 +75,6 @@ for result in cubes(4):
 ```
 
 Yield pauses the function and saves its state. The next request resumes it. Return ends the call instead. Calling `cubes(4)` creates a generator object; it does not immediately build a list of all cubes. An exhausted generator must be recreated to traverse the sequence again.
-
 
 ## Lambda map filter and reduce
 

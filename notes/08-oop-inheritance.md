@@ -1,6 +1,6 @@
 # November 18, 2026 — Inheritance and OOP design
 
-The inheritance example below continues the `Person` class from the previous class.
+The inheritance example below continues the `Person` class defined in the object-oriented programming notes.
 
 ## Inheritance and overriding
 
@@ -25,12 +25,11 @@ Super delegates according to the method resolution order. In this simple case it
 
 `*args` collects extra positional arguments; `**kwargs` collects extra keyword arguments. They collect a tuple and dictionary respectively. Learn the straightforward explicit-parameter version first.
 
-
 ## Inheritance patterns and method resolution
 
-Wednesday also distinguishes single inheritance (one parent), multiple inheritance (several direct parents), multilevel inheritance (a chain), hierarchical inheritance (several subclasses share a parent), and hybrid combinations. These describe class relationships, not different keywords.
+Inheritance patterns include single inheritance (one parent), multiple inheritance (several direct parents), multilevel inheritance (a chain), hierarchical inheritance (several subclasses share a parent), and hybrid combinations. These describe class relationships, not different keywords.
 
-A student asked what happens when two parents define the same method. Python resolves lookup using the class's method resolution order, or MRO:
+Two parent classes can define the same method. Python resolves lookup using the class's method resolution order, or MRO:
 
 ```python
 class A:
@@ -63,7 +62,6 @@ describe(1, 2, 3, city="Orlando")
 
 Here a is 1, args is (2, 3), and kwargs is {"city": "Orlando"}. In a call such as parent_method(*args), the star expands a sequence into individual positional arguments. Collecting arguments in a definition and unpacking them in a call are different uses of the same notation.
 
-
 ## Encapsulation composition and polymorphism
 
 Encapsulation organizes state and operations behind an interface. `_name` signals an internal attribute by convention. `__name` triggers name mangling, usually to `_ClassName__name`; it is not encryption or an absolute privacy boundary. `__dict__` exposes many ordinary instance attributes for inspection.
@@ -89,7 +87,6 @@ A text wrapper example adds bold or italic rendering around another object's ren
 
 Polymorphism lets the same operation work with different objects. For example, + adds numbers but concatenates strings or lists. Duck typing means using an object's supported behavior instead of requiring one exact concrete type. Dynamic typing and duck typing are related concepts, not identical definitions.
 
-
 ## Decorators dataclasses and responsibility
 
 These topics extend the OOP material from November 18.
@@ -109,7 +106,7 @@ def greet():
 greet()
 ```
 
-The decorator receives a function and returns a replacement. `@announce` is equivalent here to `greet = announce(greet)`. A general-purpose wrapper often also needs *args, **kwargs and functools.wraps; this example intentionally keeps the classroom shape.
+The decorator receives a function and returns a replacement. `@announce` is equivalent here to `greet = announce(greet)`. A general-purpose wrapper often also needs *args, **kwargs and functools.wraps; this example uses a simple wrapper.
 
 ```python
 from dataclasses import dataclass
@@ -131,4 +128,4 @@ Dataclass can generate initialization and representation methods. Post-init runs
 
 For validation, string methods such as isdigit test characters in a string, not the type of an arbitrary integer object. Use explicit type and value checks appropriate to your inputs.
 
-The Single Responsibility Principle asks a class to have one coherent responsibility. The notebook separates generating a Report from saving it with ReportSaver. It is about reasons to change, not a maximum number of lines.
+The Single Responsibility Principle asks a class to have one coherent responsibility. Generating a Report and saving it with ReportSaver are separate responsibilities. It is about reasons to change, not a maximum number of lines.

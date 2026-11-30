@@ -1,4 +1,3 @@
-
 ```python
 import numpy as np
 import pandas as pd
@@ -16,7 +15,7 @@ Do not automatically delete every record with a missing value or fill every miss
 
 ### Visualization overview
 
-compares Matplotlib/Seaborn with Plotly/Cufflinks and demonstrates chart choices, axes, titles, subplots, hover information and zooming.
+Matplotlib and Seaborn support statistical charts. Plotly and Cufflinks support interactive charts with hover information and zooming. Clear axes, titles and subplots make visualizations easier to interpret.
 
 | Chart | Useful question |
 |---|---|
@@ -31,9 +30,9 @@ compares Matplotlib/Seaborn with Plotly/Cufflinks and demonstrates chart choices
 | Heatmap | How do values such as pairwise correlations vary across a matrix? |
 | Subplots | How can related charts be shown together? |
 
-Additional demonstrations include area charts, scatter matrices, Andrews curves, maps, surfaces and three-dimensional scatter plots. These were an overview, not a requirement to memorize every plotting parameter.
+Additional demonstrations include area charts, scatter matrices, Andrews curves, maps, surfaces and three-dimensional scatter plots. Choose a chart based on the question and the type of data.
 
-Study clarifications:
+Key considerations:
 
 - **Interactive is not the same as 3D.** Plotly can make interactive 2D charts as well as 3D ones; Matplotlib also has 3D support.
 - `%matplotlib inline` is a notebook plotting-backend instruction, not a general command for suppressing warnings.
@@ -42,24 +41,23 @@ Study clarifications:
 - A box plot's whiskers are not necessarily the absolute minimum and maximum. Common defaults use 1.5 × IQR fences, with unusual points drawn separately.
 - A correlation heatmap shows association, not proof of causation. Color darkness depends on the chosen color scale.
 
-### Worked EDA example and shared notebooks
+### Classification example: diabetes
 
-The diabetes example begins at approximately 51:00. The problem is framed as classification using an `Outcome` target. The provided `diabetes.csv` has **768 rows and nine columns**. This is a teaching dataset, not a clinically validated diagnostic tool.
+The diabetes example is a classification problem using an `Outcome` target. The provided `diabetes.csv` has **768 rows and nine columns**. This is a teaching dataset, not a clinically validated diagnostic tool.
 
-The uploaded example examines summary statistics, columns with implausible zero values, missing-value replacement, distributions, class balance, pair plots and correlation heatmaps. It also contains later scaling, KNN and evaluation cells. The later model steps are an overview of how the components fit together.
+The analysis examines summary statistics, columns with implausible zero values, missing-value replacement, distributions, class balance, pair plots and correlation heatmaps. It also contains later scaling, KNN and evaluation cells. The later model steps are an overview of how the components fit together.
 
 When adapting the example for a project, do not replace every zero in every column: zero can be valid for some variables. Preserve the original data, explain any replacements, and fit learned imputation/scaling on training data only when evaluating a model.
 
+### Classification workflow
 
-### What the classification example actually covers
+The classification workflow includes problem/target definition, invalid zeros, missing-value counts, histograms, choosing mean/median replacements, comparing distributions, class balance (500 label-0 versus 268 label-1 examples), pair plots, correlation, scaling, splitting, KNN, metrics and tuning. These steps connect data preparation to model evaluation.
 
-Approximately 51:00–77:50 walks through the diabetes example: problem/target definition, invalid zeros, missing-value counts, histograms, choosing mean/median replacements, comparing distributions, class balance (500 label-0 versus 268 label-1 examples), pair plots, correlation, scaling, splitting, KNN, metrics and tuning. The later ML steps are shown as a **workflow overview**, not taught as a full algorithms/statistics lesson.
-
-Study clarifications: skewness is not necessarily caused by erroneous outliers; some distributions are naturally skewed. Predictors do not have to be completely uncorrelated for every model, and classes do not have to be forced to equal sizes in every problem. Choose methods based on the model and evaluation objective. Preserve an untouched test set rather than using it repeatedly to select hyperparameters.
+Key considerations: skewness is not necessarily caused by erroneous outliers; some distributions are naturally skewed. Predictors do not have to be completely uncorrelated for every model, and classes do not have to be forced to equal sizes in every problem. Choose methods based on the model and evaluation objective. Preserve an untouched test set rather than using it repeatedly to select hyperparameters.
 
 ### Second worked example: Zomato
 
- restaurant data to illustrate business-oriented EDA and a rating-prediction regression workflow:
+Restaurant data supports business-oriented EDA and a rating-prediction regression workflow:
 
 1. Understand the restaurant/location questions and inspect the source columns.
 2. Remove irrelevant columns for the specific task, check duplicates, and handle missing values.
@@ -69,17 +67,11 @@ Study clarifications: skewness is not necessarily caused by erroneous outliers; 
 6. Compare locations, services, online ordering, table booking, restaurant types, costs and ratings with visualizations.
 7. Demonstrate regression models and compare results.
 
-The uploaded notebook's actual target is `rate`. Predicting a rating does **not** by itself prove that a new restaurant will succeed or be profitable. A numeric cost does not gain a currency merely by changing `800` into `800.0`; document currency/unit metadata. Arbitrary category codes can introduce a misleading order. Regression R² is not a percentage of correct classifications.
+The regression target is `rate`. Predicting a rating does **not** by itself prove that a new restaurant will succeed or be profitable. A numeric cost does not gain a currency merely by changing `800` into `800.0`; document currency/unit metadata. Arbitrary category codes can introduce a misleading order. Regression R² is not a percentage of correct classifications.
 
 ### Multiple files and production pipelines
-
- answers two practical questions:
 
 - Multiple related CSVs can be read into separate DataFrames, cleaned independently and joined on suitable keys. A merge does not replace the need to design the underlying relational tables correctly.
 - Manual Excel/BI transformations can demonstrate a result, but the project needs repeatable Python transformations inside an automated pipeline.
 - The current project work is analyzing, transforming, cleaning, loading and storing data, visualizing patterns and identifying KPIs. ML/GenAI comes after a usable dataset and pipeline.
 - Analysis results and KPIs are intended to appear in the Streamlit application.
-
-the trainer shares the diabetes and Zomato notebooks plus a bike-rental notebook as an extra example. Bike rentals are described as optional material to inspect; they are not an additional assigned project. He announces data-engineering/design, data-warehousing and ETL sessions next, then statistics and AI. FastAPI/application-building is mentioned as not yet covered and dependent on available time.
-
-The bike notebook requires `train_bikes.csv` and `test_bikes.csv`; the Zomato notebook requires `zomato.csv`. Those three source CSVs were not present in the checked Python notes folder. The notebooks' saved plots do not guarantee they can be rerun without those files.

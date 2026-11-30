@@ -1,12 +1,12 @@
 # November 20, 2026 — Pandas and NumPy
 
-### Why this class follows files and databases
+### Python for ETL
 
-At approximately 01:00–10:00, the trainer connects Python to ETL: extract data, transform it, and load it. Pandas helps inspect and transform table-shaped data before database loading or model training. NumPy supports numeric arrays and calculations; visualization communicates findings to other people. Python can perform all three ETL stages.
+ETL means extracting data, transforming it, and loading it into a destination. Pandas helps inspect and transform table-shaped data before database loading or model training. NumPy supports numeric arrays and calculations; visualization communicates findings to other people. Python can perform all three ETL stages.
 
 ### First look at a dataset
 
-The Titanic example starts at approximately 11:00. Use `pd.read_csv(...)` to read a CSV into a DataFrame. Inspect rows, columns, types and missing values before choosing features or training a model.
+Use `pd.read_csv(...)` to read a CSV into a DataFrame. Inspect rows, columns, types and missing values before choosing features or training a model.
 
 ```python
 import pandas as pd
@@ -39,11 +39,9 @@ df["fare_double"] = df["Fare"] * 2
 print(selected.head())
 ```
 
-The lesson also covers categorical representations, `unique`, NumPy arrays versus list repetition, Series alignment by index, row/column deletion, `reset_index`, `set_index`, and multi-level indexes. `reset_index(drop=True)` discards the old index instead of retaining it as a column. A pandas index is not automatically a unique database primary key.
+Useful operations include categorical representations, `unique`, NumPy arrays versus list repetition, Series alignment by index, row/column deletion, `reset_index`, `set_index`, and multi-level indexes. `reset_index(drop=True)` discards the old index instead of retaining it as a column. A pandas index is not automatically a unique database primary key.
 
 ### Missing values, grouping, joins and transformations
-
-At approximately 76:00–87:30, the class moves into the second pandas notebook:
 
 | Task | Main operation |
 |---|---|

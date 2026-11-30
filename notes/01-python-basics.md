@@ -13,7 +13,6 @@ print(10 + 5)  # 15
 
 A comment starts with `#`. It explains code and is not executed. Indentation defines blocks; consistently use four spaces.
 
-
 ## Variables, assignment and names
 
 A variable name refers to an object. `=` assigns a reference; it is not an equality comparison.
@@ -41,7 +40,6 @@ Dynamic typing means you do not declare a fixed variable type. Objects still hav
 message = "Age: " + str(25)
 ```
 
-
 ## Basic data types
 
 | Type | Example | Meaning |
@@ -59,7 +57,6 @@ print(type("42"))  # <class 'str'>
 ```
 
 `42` and `"42"` are different objects with different types. Arithmetic and text concatenation therefore behave differently.
-
 
 ## Type conversion / casting
 
@@ -97,7 +94,6 @@ bool("False")  # True: this is a nonempty string
 
 An empty collection is false in a condition; a nonempty collection is generally true. The text `"False"` is not the Boolean `False`.
 
-
 ## Strings, quotes and printing
 
 Single and double quotes both create strings. Choose the outer quotes to accommodate quotes inside, or escape them.
@@ -120,7 +116,6 @@ print(f"{name} scored {marks}")
 ```
 
 Both produce `Anurag scored 85`. In an f-string, expressions inside braces are evaluated. Formatting avoids manually converting each numeric value when constructing readable messages.
-
 
 ## Operators
 
@@ -168,7 +163,6 @@ eligible = age >= 18 and has_id
 ```
 
 Note: with arbitrary objects, `and` and `or` return an operand, not necessarily a Boolean. For introductory conditions, focus first on Boolean comparisons.
-
 
 ## Conditional branching
 

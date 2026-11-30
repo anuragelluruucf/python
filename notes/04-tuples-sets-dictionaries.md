@@ -25,7 +25,6 @@ updated = tuple(working)
 
 Clarifications: this creates another tuple, not a mutation of the original. Immutability is not security or access control; a tuple does not protect passwords or database records. A tuple can also contain a mutable list, whose contents may still change.
 
-
 ## Sets
 
 A set is a mutable collection of unique hashable elements. It is useful for membership checks and removing duplicates when order is unimportant.
@@ -49,7 +48,7 @@ numbers.clear()    # empty the set
 
 Choose remove when absence indicates a problem; choose discard when absence is acceptable. Neither is universally better. Lists and dictionaries cannot be set elements because they are unhashable.
 
-Supplementary revision: the following standard set operations are useful, but their detailed classroom coverage is not established by the reviewed transcript:
+### Set operations
 
 ```python
 a = {1, 2, 3}
@@ -59,7 +58,6 @@ a & b  # {3}: intersection
 a - b  # {1, 2}: difference
 a ^ b  # {1, 2, 4}: symmetric difference
 ```
-
 
 ## Dictionaries
 
@@ -118,8 +116,7 @@ squares = {number: number ** 2 for number in range(1, 4)}
 
 Unlike a list comprehension, this produces key/value pairs with a colon. Repeated generated keys retain the last assigned value.
 
-
-## Classroom counting example: character frequencies
+## Counting example: character frequencies
 
 ```python
 text = "aabcba"
@@ -140,8 +137,7 @@ print(summary)  # a3b2c1
 
 Logic: the first occurrence initializes a count; later occurrences increment it. The second loop formats the accumulated results.
 
-Important distinction: this counts characters across the entire string. It is not consecutive run-length encoding. For `"aabcba"`, a consecutive-run representation would be `a2b1c1b1a1`. Global frequencies lose the original arrangement and cannot reconstruct the input. The class mentioned both formulations; establish which one a question asks for before coding.
-
+Important distinction: this counts characters across the entire string. It is not consecutive run-length encoding. For `"aabcba"`, a consecutive-run representation would be `a2b1c1b1a1`. Global frequencies lose the original arrangement and cannot reconstruct the input. Establish which representation a question requires before coding.
 
 ## Assignment, shallow copy and deep copy
 

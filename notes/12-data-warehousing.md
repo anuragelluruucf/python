@@ -1,19 +1,18 @@
 # November 25, 2026 — Data warehousing
 
+### Operational stores, marts and refreshes
 
-
-
-- OLTP versus OLAP is revisited using operational transaction and analytical-reporting examples.
-- An **ODS (Operational Data Store)** is introduced as a central place to integrate current operational data before downstream use.
+- OLTP supports operational transactions; OLAP supports analytical reporting.
+- An **ODS (Operational Data Store)** is a central place to integrate current operational data before downstream use.
 - A data mart limits the data to a particular subject/use case and can have its own scheduled refresh pipeline.
-- Incremental loading is introduced as bringing new/changed records rather than repeatedly duplicating every old record.
+- Incremental loading brings new/changed records rather than repeatedly duplicating every old record.
 - Bronze/silver/gold layers are used as an analogy: raw collected data, cleaned/integrated data, and curated business-ready data.
 
 Clarifications: **CDC means Change Data Capture**, not "change dimension." It is distinct from Slowly Changing Dimensions. An ODS is not universally identical to a raw bronze landing zone, and the bronze/silver/gold mapping is an architectural pattern rather than a compulsory equivalence between products. Operational databases have no universal 10-day/one-month retention limit or MB/GB-only size limit. Warehouses can contain transformed, integrated data; they are not necessarily untouched raw archives.
 
 ### Warehouse components and data-mart types
 
-Approximately 42:15–51:20 describes three logical responsibilities:
+A warehouse has three logical responsibilities:
 
 | Component | Responsibility |
 |---|---|
@@ -23,15 +22,13 @@ Approximately 42:15–51:20 describes three logical responsibilities:
 
 These are conceptual component names, not necessarily three mandatory tools that must be installed.
 
-Data-mart types discussed:
+Data-mart types:
 
 - **Dependent:** sourced from an existing enterprise warehouse.
 - **Independent:** sourced directly from operational/external systems without depending on an enterprise warehouse.
 - **Hybrid:** combines warehouse and other source data.
 
 ### Facts, dimensions, grain, star and snowflake
-
-
 
 A **fact table** represents observations/events at a declared **grain**—for example, one row per order item or one row per delivery attempt. It often contains dimension references and measured values. **Dimension tables** describe the context, such as customer, product, location or date.
 
@@ -48,7 +45,7 @@ A customer's current home location need not equal the location of every historic
 
 ### Kimball, Inmon and hybrid approaches
 
-Approximately 63:00–77:30 compares design approaches. The correct mapping is:
+Warehouse design approaches differ in their direction and emphasis:
 
 | Approach | Direction | Main emphasis |
 |---|---|---|
@@ -56,10 +53,10 @@ Approximately 63:00–77:30 compares design approaches. The correct mapping is:
 | Inmon | Top-down | Build an integrated, normalized enterprise warehouse, then downstream marts |
 | Hybrid | Combination | Combine an enterprise integration layer with suitable downstream dimensional marts |
 
-The classroom contrast emphasizes time to value, budget, integration and reporting requirements. Kimball is not inherently a set of permanently disconnected departmental silos; conformed dimensions and consistent definitions are important to integration. Inmon does not mean never cleaning the warehouse data. Neither approach is universally the right choice for every organization.
+The choice depends on time to value, budget, integration and reporting requirements. Kimball is not inherently a set of permanently disconnected departmental silos; conformed dimensions and consistent definitions are important to integration. Inmon does not mean never cleaning the warehouse data. Neither approach is universally the right choice for every organization.
 
-### Topics announced but not fully taught here
+### History management and late-arriving data
 
-the trainer previews fact-table types, dimension types, Slowly Changing Dimensions and late-arriving data. He illustrates a fact arriving before the corresponding customer dimension record.
+Slowly Changing Dimensions (SCD) describe strategies for managing changes to dimension records over time. SCD Types 1, 2 and 3 are history-management strategies.
 
-**SCD Types 1, 2 and 3 are history-management strategies, not names for three kinds of error.** A late-arriving dimension is a related loading/design issue. This recording introduces that issue and announces fuller treatment next; these notes do not claim the promised next lessons have already been reviewed.
+A late-arriving dimension occurs when a fact arrives before its corresponding dimension record. Loading rules must account for the missing relationship.
