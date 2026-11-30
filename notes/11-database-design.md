@@ -2,7 +2,7 @@
 
 ### Three levels of design
 
-Approximately 11:30–21:40 explains that a project needs design decisions before table creation:
+explains that a project needs design decisions before table creation:
 
 | Level | Main question | Useful output |
 |---|---|---|
@@ -16,7 +16,7 @@ Design considerations discussed: requirements, transactional versus analytical w
 
 ### Keys and dependencies
 
-The key recap is approximately 21:45–24:05:
+
 
 - A primary key is the chosen key that uniquely identifies a row and disallows nulls.
 - A foreign key references an appropriate unique key in another or the same table.
@@ -46,15 +46,15 @@ BCNF is not simply an instruction to turn every existing column into a primary k
 
 ### Denormalization and a complete design walkthrough
 
-Approximately 50:20–66:30 compares normalized operational tables with deliberately denormalized analytical data, derived values, summaries and views. Denormalization may reduce query complexity at the cost of storage and update-management work; it is not automatically faster for every workload. A normal view stores a query definition, whereas a materialized view stores results that require refresh according to the database's behavior.
+compares normalized operational tables with deliberately denormalized analytical data, derived values, summaries and views. Denormalization may reduce query complexity at the cost of storage and update-management work; it is not automatically faster for every workload. A normal view stores a query definition, whereas a materialized view stores results that require refresh according to the database's behavior.
 
-At approximately 56:25–66:30, the food-delivery design walkthrough starts with written business rules and questions the system must answer. It derives Customers, Addresses, Restaurants, MenuItems, DeliveryPartners, Orders and OrderItems, then defines keys and relationships. The example discusses retaining the price paid on an order even if the current menu price later changes. New requirements can lead to revised schemas; a database does not automatically report that a design violates every normalization rule.
+ the food-delivery design walkthrough starts with written business rules and questions the system must answer. It derives Customers, Addresses, Restaurants, MenuItems, DeliveryPartners, Orders and OrderItems, then defines keys and relationships. The example discusses retaining the price paid on an order even if the current menu price later changes. New requirements can lead to revised schemas; a database does not automatically report that a design violates every normalization rule.
 
 The design should be documented with an ER diagram, table structures, a data dictionary and loading rules. Design the tables first, then perform transformations that match their names, types and constraints.
 
 ### OLTP, OLAP and warehouse architecture
 
-Approximately 70:20–88:25:
+
 
 | Concept | Purpose |
 |---|---|
