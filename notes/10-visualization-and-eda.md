@@ -1,12 +1,3 @@
-# Class 18, labelled November 24, 2026 — Visualization and EDA
-
-The folder is labelled `class 18 (24-11-26)`. Its upload timestamp is November 24 UTC, which displays as November 23 in America/New_York. That alone does not establish the exact date/time of the teaching session; the folder label is retained here.
-
-### Revision of missing-value handling
-
-The opening discussion revisits pandas practice. Approximately 06:30–23:45 focuses on `NaN`, axis selection, `dropna`, `thresh`, `inplace`, and `fillna`. Students are asked to open the actual notebooks because copying disconnected snippets into a script can leave out imports and prerequisite cells.
-
-**Important correction:** `thresh=2` means retain a row with at least **two non-missing values**. It does not mean "drop rows containing at least two missing values."
 
 ```python
 import numpy as np
@@ -25,7 +16,7 @@ Do not automatically delete every record with a missing value or fill every miss
 
 ### Visualization overview
 
-Approximately 25:00–50:50 compares Matplotlib/Seaborn with Plotly/Cufflinks and demonstrates chart choices, axes, titles, subplots, hover information and zooming.
+compares Matplotlib/Seaborn with Plotly/Cufflinks and demonstrates chart choices, axes, titles, subplots, hover information and zooming.
 
 | Chart | Useful question |
 |---|---|
@@ -68,7 +59,7 @@ Study clarifications: skewness is not necessarily caused by erroneous outliers; 
 
 ### Second worked example: Zomato
 
-Approximately 78:45–101:40 uses restaurant data to illustrate business-oriented EDA and a rating-prediction regression workflow:
+ restaurant data to illustrate business-oriented EDA and a rating-prediction regression workflow:
 
 1. Understand the restaurant/location questions and inspect the source columns.
 2. Remove irrelevant columns for the specific task, check duplicates, and handle missing values.
@@ -82,13 +73,13 @@ The uploaded notebook's actual target is `rate`. Predicting a rating does **not*
 
 ### Multiple files and production pipelines
 
-Approximately 101:45–108:55 answers two practical questions:
+ answers two practical questions:
 
 - Multiple related CSVs can be read into separate DataFrames, cleaned independently and joined on suitable keys. A merge does not replace the need to design the underlying relational tables correctly.
 - Manual Excel/BI transformations can demonstrate a result, but the project needs repeatable Python transformations inside an automated pipeline.
 - The current project work is analyzing, transforming, cleaning, loading and storing data, visualizing patterns and identifying KPIs. ML/GenAI comes after a usable dataset and pipeline.
 - Analysis results and KPIs are intended to appear in the Streamlit application.
 
-Approximately 109:00–112:50: the trainer shares the diabetes and Zomato notebooks plus a bike-rental notebook as an extra example. Bike rentals are described as optional material to inspect; they are not an additional assigned project. He announces data-engineering/design, data-warehousing and ETL sessions next, then statistics and AI. FastAPI/application-building is mentioned as not yet covered and dependent on available time.
+the trainer shares the diabetes and Zomato notebooks plus a bike-rental notebook as an extra example. Bike rentals are described as optional material to inspect; they are not an additional assigned project. He announces data-engineering/design, data-warehousing and ETL sessions next, then statistics and AI. FastAPI/application-building is mentioned as not yet covered and dependent on available time.
 
 The bike notebook requires `train_bikes.csv` and `test_bikes.csv`; the Zomato notebook requires `zomato.csv`. Those three source CSVs were not present in the checked Python notes folder. The notebooks' saved plots do not guarantee they can be rerun without those files.
