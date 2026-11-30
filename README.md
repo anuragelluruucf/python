@@ -13,6 +13,11 @@
 - [November 17, 2026 — Classes and objects](notes/07-oop-basics.md)
 - [November 18, 2026 — Inheritance and OOP design](notes/08-oop-inheritance.md)
 
+- [November 20, 2026 — Pandas and NumPy](notes/09-pandas-and-numpy.md)
+- [Class 18, labelled November 24, 2026 — Visualization and EDA](notes/10-visualization-and-eda.md)
+- [November 24, 2026 — Database design](notes/11-database-design.md)
+- [November 25, 2026 — Data warehousing](notes/12-data-warehousing.md)
+
 ## Assignments
 
 ### Assignment 1
