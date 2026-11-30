@@ -23,3 +23,11 @@
 ### Assignment 1
 
 [Questions, solutions and saved outputs](assignments/assignment-1/Python-Assignment-1-Solved.ipynb)
+
+### Assignment 2
+
+[Questions, solutions and saved outputs](assignments/assignment-2/Python-Assignment-2-Solved.ipynb)
+
+### Assignment 3
+
+[Questions, solutions and saved outputs](assignments/assignment-3/Python-Assignment-3-Solved.ipynb)
