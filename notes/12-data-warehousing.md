@@ -2,7 +2,7 @@
 
 ### Recap and missing practice files
 
-Approximately 00:00–14:30 revisits the preceding classes and normalization. Around 04:30–06:05, the trainer confirms uploading the Titanic and diabetes CSVs, and says the larger Zomato file is not getting uploaded/found. This explains why some supplied notebooks cannot run unchanged.
+revisits the preceding classes and normalization. Around 04:30–06:05, the trainer confirms uploading the Titanic and diabetes CSVs, and says the larger Zomato file is not getting uploaded/found. This explains why some supplied notebooks cannot run unchanged.
 
 ### Operational stores, marts and refreshes
 
@@ -36,7 +36,7 @@ Data-mart types discussed:
 
 ### Facts, dimensions, grain, star and snowflake
 
-Approximately 52:00–63:30:
+
 
 A **fact table** represents observations/events at a declared **grain**—for example, one row per order item or one row per delivery attempt. It often contains dimension references and measured values. **Dimension tables** describe the context, such as customer, product, location or date.
 
